@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Digital Menu</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8ef;
+  color: #302018;
+}
+
+header {
+  background: #321b16;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 32px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ead9c9;
+  cursor: pointer;
+}
+
+button.active {
+  background: #a34e27;
+  color: white;
+}
+
+h2 {
+  text-align: center;
+  color: #a34e27;
+}
+
+.menu {
+  max-width: 950px;
+  margin: auto;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.item {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0002;
+  animation: show .6s ease;
+}
+
+.item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.details {
+  padding: 15px;
+}
+
+.price {
+  color: #a34e27;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+@keyframes show {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+footer {
+  background: #321b16;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>THE FOOD CORNER</h1>
+  <p>Delicious Food, Happy Moments ❤️</p>
+</header>
+
+<nav>
+  <button class="active" onclick="filter('all',this)">All</button>
+  <button onclick="filter('burger',this)">Burgers</button>
+  <button onclick="filter('pizza',this)">Pizza</button>
+  <button onclick="filter('drinks',this)">Drinks</button>
+</nav>
+
+<h2>Our Delicious Menu</h2>
+
+<div class="menu">
+
+<div class="item" data-category="burger">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600">
+<div class="details">
+<h3>Classic Veg Burger</h3>
+<p>Fresh and delicious burger.</p>
+<div class="price">₹99</div>
+</div>
+</div>
+
+<div class="item" data-category="pizza">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600">
+<div class="details">
+<h3>Cheese Pizza</h3>
+<p>Loaded with cheese.</p>
+<div class="price">₹199</div>
+</div>
+</div>
+
+<div class="item" data-category="drinks">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+<div class="details">
+<h3>Cold Coffee</h3>
+<p>Refreshing chilled coffee.</p>
+<div class="price">₹89</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>Thank you for visiting!</p>
+</footer>
+
+<script>
+function filter(category, button) {
+  document.querySelectorAll('.item').forEach(item => {
+    item.style.display =
+      category === 'all' ||
+      item.dataset.category === category
+      ? 'block' : 'none';
+  });
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
